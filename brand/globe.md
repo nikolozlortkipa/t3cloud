@@ -1,0 +1,11 @@
+# Globe artwork
+
+The built-in imagegen tool generated [the globe](../src/assets/globe.png). Astro converts it to WebP for the landing and authentication pages.
+
+## Prompt
+
+Use case: stylized-concept
+Asset type: ultra-wide premium cloud computing website artwork. Landscape panorama 2.6:1, no text. A striking, minimalist, technically precise digital Earth horizon glowing with fine luminous ultramarine-blue data connections against near-black outer space.
+Composition: a massive wide CROPPED curved Earth extending beyond the left, right and bottom edges. View from orbit looking toward the horizon. The apex of the curvature sits at about 43 percent of the way down the image in the exact center, and descends gracefully to about 75 percent down both side edges. Top 30% empty near pure black; subtle tiny pinprick sparse faint stars. The globe is mostly deep black with a finely drawn electric cobalt-blue rim of atmospheric light, brighter along the central horizon. Textured landmasses made of millions of intricately detailed, tiny stippled glowing blue points, as if a three-dimensional point cloud map of the world at night. No realistic land, no clouds, no borders. Dark negative space in the oceans. A few faint delicate curved latitude and longitude grid lines on the surface. Rapidly fall off into pure black along bottom edge.
+Main detail: 4 or 5 elegant fine hairline luminous sweeping parabolic network arcs, cool pale icy blue on top and deep sapphire blue lower down. Arcs cover different spans across the globe, like a refined high-tech data visualization, some arc above the horizon, in a natural asymmetrical rhythm with space between them. Each arc connects a pair of specific small radiant blue-white glowing light nodes on the Earth's surface. Sparse, refined, intentional. Rich blue glow diffusing through crisp blackness. Keep everything dark and monochromatic black and electric blue. Tiny details should be crisp at high resolution. Premium cinematic 3D digital render. 
+No type, no text, NO labels, NO logos or glyphs, no interface, no glowing icons. No sun, no lens flare, no purple or red or orange, no giant light sources, no milky way, no giant particle spray, no extra planets. No watermarks or framing.

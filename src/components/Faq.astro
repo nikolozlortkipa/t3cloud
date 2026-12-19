@@ -1,0 +1,111 @@
+---
+import { Plus } from '@lucide/astro';
+
+const questions = [
+  [
+    'Does my laptop need to stay on?',
+    'No. Once a task is running in the cloud, you can close your browser, turn off your computer, or lose Wi-Fi. Your agent keeps working until it finishes or needs your input.',
+  ],
+  [
+    'Can I pick up a thread on another device?',
+    'Yes. Sign in to T3 Cloud in your browser and open the same thread. Your conversation, files, and changes stay together in the cloud workspace.',
+  ],
+  [
+    'Do I need to set up my project on every device?',
+    'No. Your project and its dependencies live in the cloud workspace. Sign in from any device to pick up where you left off.',
+  ],
+  [
+    'What happens if an agent needs my input?',
+    'Your agent waits in the thread. Review the request and respond from whichever device you have handy.',
+  ],
+];
+---
+
+<section class="container" id="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  {questions.map(([question, answer]) => (
+    <details>
+      <summary>
+        {question} <Plus size={19} aria-hidden="true" />
+      </summary>
+      <div class="answer">
+        <p>{answer}</p>
+      </div>
+    </details>
+  ))}
+</section>
+
+<style>
+  section {
+    max-width: 780px;
+    padding-block: clamp(74px, 8vw, 112px);
+  }
+  h2 {
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 570;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+  summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 23px 0;
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 480;
+    letter-spacing: -0.02em;
+    color: #e3e5e9;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    color: var(--secondary);
+    flex-shrink: 0;
+  }
+  summary:hover,
+  summary:hover :global(svg) {
+    color: white;
+  }
+  details[open] :global(svg) {
+    color: var(--accent);
+    transform: rotate(45deg);
+  }
+  .answer {
+    overflow: hidden;
+  }
+  p {
+    color: var(--secondary);
+    padding: 0 34px 24px 0;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    summary :global(svg) {
+      transition:
+        transform 0.26s,
+        color 0.26s;
+    }
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.28s ease,
+        opacity 0.23s ease,
+        content-visibility 0.28s allow-discrete;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+</style>

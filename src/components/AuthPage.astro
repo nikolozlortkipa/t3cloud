@@ -1,0 +1,216 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import Page from '../layouts/Page.astro';
+import Globe from './Globe.astro';
+import Brand from './Brand.astro';
+
+interface Props {
+  mode: 'login' | 'signup';
+}
+const signup = Astro.props.mode === 'signup';
+const title = signup ? 'Create your account' : 'Sign in';
+const description = signup ? 'Create your T3 Cloud workspace.' : 'Sign in to your T3 Cloud workspace.';
+---
+
+<Page title={`${title} — T3 Cloud`} description={description}>
+  <main class="night">
+    <div class="horizon">
+      <Globe />
+    </div>
+    <div class="back container">
+      <a href="/">
+        <ArrowLeft size={17} /> Back to home
+      </a>
+    </div>
+    <section>
+      <Brand />
+      <h1>{signup ? 'Get started' : 'Welcome back'}</h1>
+      <p>{description}</p>
+      <div class="options">
+        <button type="button" disabled>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+          </svg>
+          Continue with GitHub
+        </button>
+        <button type="button" disabled>
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              fill="#4285f4"
+              d="M45.6 24.5c0-1.6-.15-3.1-.42-4.5H24v8.52h12.1a10.34 10.34 0 0 1-4.49 6.77v5.53h7.27c4.25-3.91 6.72-9.67 6.72-16.32Z"
+            />
+            <path
+              fill="#34a853"
+              d="M24 46c6.08 0 11.18-2.01 14.88-5.45l-7.27-5.64c-2.01 1.35-4.59 2.15-7.61 2.15-5.86 0-10.82-3.96-12.59-9.28H3.9v5.82C7.62 41 15.29 46 24 46Z"
+            />
+            <path
+              fill="#fbbc05"
+              d="M11.41 27.78a13.26 13.26 0 0 1 0-7.56V14.4H3.9a22 22 0 0 0 0 19.2Z"
+            />
+            <path
+              fill="#ea4335"
+              d="M24 10.94c3.32 0 6.29 1.14 8.63 3.38l6.47-6.47C35.17 4.2 30.08 2 24 2 15.29 2 7.62 7 3.9 14.4l7.51 5.82c1.77-5.32 6.73-9.28 12.59-9.28Z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+        <div class="divider">or</div>
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="off" disabled />
+        <button class="button" type="button" disabled>
+          Continue with email <ArrowRight size={17} />
+        </button>
+      </div>
+      <p class="switch">
+        {signup ? 'Already have an account?' : 'Don’t have an account?'}
+        <a href={signup ? '/login/' : '/signup/'}>{signup ? 'Sign in' : 'Sign up'}</a>
+      </p>
+    </section>
+  </main>
+</Page>
+
+<style>
+  main {
+    min-height: 100svh;
+    padding: 78px 18px;
+    display: grid;
+    place-items: center;
+  }
+  .horizon {
+    position: absolute;
+    bottom: -6vw;
+    width: 100%;
+    opacity: 0.58;
+    z-index: -1;
+  }
+  .back {
+    position: absolute;
+    top: 30px;
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 450;
+    font-size: 14px;
+    color: var(--secondary);
+  }
+  .back a:hover {
+    color: white;
+  }
+  section {
+    width: min(100%, 420px);
+    padding: 34px 36px;
+    background: linear-gradient(160deg, #121317f7, #090a0efa);
+    border-radius: 18px;
+    box-shadow:
+      0 24px 80px #0009,
+      inset 0 1px #ffffff08;
+    text-align: center;
+    border: 1px solid #ffffff21;
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 590;
+    margin: 20px 0 8px;
+    letter-spacing: -0.04em;
+  }
+  p {
+    color: var(--secondary);
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .options {
+    display: grid;
+    gap: 12px;
+    margin-block: 28px;
+    text-align: left;
+  }
+  button,
+  input {
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
+    border-radius: 9px;
+    padding: 0 15px;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    font-size: 15px;
+  }
+  button:not(.button),
+  input {
+    background: #191b20;
+    border: 1px solid #ffffff20;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    font-weight: 510;
+    letter-spacing: -0.015em;
+  }
+  .divider {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    color: var(--secondary);
+    font-size: 14px;
+    margin-block: 5px;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+  }
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: -5px;
+  }
+  input {
+    background: #07080b;
+  }
+  input::placeholder {
+    color: #898f9b;
+  }
+  .switch {
+    font-size: 14px;
+  }
+  .switch a {
+    font-weight: 550;
+    color: var(--accent);
+    margin-left: 3px;
+  }
+  .switch a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-height: 760px), (max-width: 520px) {
+    main {
+      padding: 72px 18px 36px;
+    }
+    .back {
+      top: 24px;
+    }
+  }
+  @media (max-width: 520px) {
+    section {
+      padding: 28px 20px;
+    }
+    h1 {
+      font-size: 29px;
+      margin-top: 12px;
+    }
+    .options {
+      margin-block: 24px;
+    }
+    p,
+    button {
+      font-size: 14px;
+    }
+  }
+</style>
