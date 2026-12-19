@@ -7,4 +7,4 @@
 
 <h1 align="center">T3 Cloud</h1>
 
-<p align="center">T3, in the cloud.</p>
+<p align="center">T3 Code, in the cloud.</p>
