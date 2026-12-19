@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  --ink: #f5f6f8;
+  --secondary: #a4a8b2;
+  --border: #ffffff1a;
+  --accent: #81a8ff;
+  --page-width: 1160px;
+  font-family: 'Geist Variable', sans-serif;
+  color: var(--ink);
+  background: #000;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(var(--page-width), calc(100% - 96px));
+  margin-inline: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 21px;
+  min-height: 46px;
+  border-radius: 9px;
+  color: white;
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  background: linear-gradient(180deg, #417dff, #245be4);
+  border: 1px solid #679aff66;
+  box-shadow:
+    inset 0 1px #ffffff2b,
+    0 3px 20px #205eff26;
+  transition:
+    filter 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.button.secondary {
+  color: #edeef2;
+  background: linear-gradient(#1b1c20, #101114);
+  border-color: #ffffff24;
+  box-shadow: inset 0 1px #ffffff08;
+}
+
+@media (hover: hover) {
+  a.button:hover {
+    filter: brightness(1.15);
+    border-color: #ffffff45;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  a.button:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+}
+
+.night {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse 66% 45% at 50% 62%, #081941 0%, #040a19 52%, transparent 90%);
+}
+
+.night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 41% at 50% 35%, black 20%, transparent);
+}

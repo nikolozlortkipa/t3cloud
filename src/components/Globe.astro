@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import globe from '../assets/globe.png';
+---
+
+<div class="globe" aria-hidden="true">
+  <Image src={globe} alt="" format="webp" quality={92} priority />
+</div>
+
+<style>
+  .globe {
+    pointer-events: none;
+    width: clamp(880px, 100%, 2022px);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: clamp(-148px, -7vw, -25px);
+    mix-blend-mode: screen;
+    mask-image: linear-gradient(transparent, black 28%, black 70%, transparent 100%);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 2022px) {
+    img {
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+  }
+</style>
